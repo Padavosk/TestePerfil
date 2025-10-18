@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>   
+    <style>
+        body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        height: 60vh;
+        align-items: center;
+       background-color: rgb(71, 71, 71);
+       color: white;
+       font-size: 20px;
+       font-family: arial;
+        }
+    
+        .div {
+        border: 1px solid rgb(41, 41, 41);
+        border-radius: 15px;
+        background-color: rgb(109, 109, 109);
+        height: 230px;
+        width: 400px;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        margin: 0;
+        box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.507);
+        }
+
+        .div:hover {
+        transform: scale(1.11);
+        }
+    </style>
+
+</head>
+<body>
+    <div class="div">
+    <h1>Bem-Vindo(a)</h1>
+    <p style="transform: translateY(-20px); font-size: 24px;">Como se chama?</p>
+    
+        <form action="perfil.html" onsubmit="mostrarNome()" style="transform: translateY(-28px);"> <!--Futuramente adicionarei o target-->
+
+            <input id="nameInput" type="text" placeholder="Digite seu nome..." required maxlength="35" minlength="5"> <br>
+            <input type="submit" value="Cadastrar">
+
+        </form>
+    </div>
+
+    <script>
+    function mostrarNome() {
+
+        const nome = document.getElementById("nameInput").value
+
+        if (nome.trim() === ""){
+            alert("Por favor, digite seu nome.")
+        }
+        else {
+            localStorage.setItem("nomeUsuario", nome)
+        }
+    }
+    </script>
+</body>
+</html>
